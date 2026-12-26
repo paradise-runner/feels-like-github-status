@@ -237,11 +237,11 @@ for (const impact of [undefined, "", "bogus"]) {
   });
 }
 
-test("real impact 'none' stays operational severity", () => {
+test("severity precedence: major + critical on same day = critical", () => {
   const mask = new Uint8Array(168).fill(1);
-  const w = utcWindow("2026-04-15T10:00:00Z", "2026-04-15T10:30:00Z", "none", ["Actions"]);
-  const out = feels({ windows: [w], mask, tz: "UTC", now: NOW });
-  assert.equal(out.downtimeMinutes, 30);
+  const wMajor = utcWindow("2026-04-15T09:00:00Z", "2026-04-15T09:30:00Z", "major", ["Actions"]);
+  const wCrit = utcWindow("2026-04-15T10:00:00Z", "2026-04-15T10:30:00Z", "critical", ["Actions"]);
+  const out = feels({ windows: [wMajor, wCrit], mask, tz: "UTC", now: NOW });
   const day = out.perDay.find((d) => d.date === "2026-04-15");
-  assert.equal(day.severity, "operational");
+  assert.equal(day.severity, "critical");
 });
