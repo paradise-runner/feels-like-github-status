@@ -4,9 +4,9 @@ const MONTHS = [
 ];
 const SEV_LABEL = {
   operational: "Operational",
-  maintenance: "Maintenance",
   minor: "Partial outage",
   major: "Major outage",
+  critical: "Critical outage",
 };
 
 function pct(x) {

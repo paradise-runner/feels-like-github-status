@@ -27,9 +27,9 @@ export class UptimeCard {
         <div class="uc-axis"><span>90 days ago</span><span>Today</span></div>
         <div class="uc-legend" aria-hidden="true">
           <span class="uc-legend-item"><span class="uc-legend-dot sev-operational"></span>Operational</span>
-          <span class="uc-legend-item"><span class="uc-legend-dot sev-maintenance"></span>Maintenance</span>
           <span class="uc-legend-item"><span class="uc-legend-dot sev-minor"></span>Minor</span>
           <span class="uc-legend-item"><span class="uc-legend-dot sev-major"></span>Major</span>
+          <span class="uc-legend-item"><span class="uc-legend-dot sev-critical"></span>Critical</span>
         </div>
       </div>
       <div class="uc-foot"></div>

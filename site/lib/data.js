@@ -36,7 +36,8 @@ export function parseDowntimeCsv(text) {
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCsvLine(lines[i]);
     const impact = cols[iImp];
-    if (impact === "none") continue;
+    // Only real impact levels count as downtime; skip no-impact and maintenance rows.
+    if (impact === "none" || impact === "maintenance") continue;
     out.push({
       incidentId: cols[iId],
       startUtc: new Date(cols[iStart]),

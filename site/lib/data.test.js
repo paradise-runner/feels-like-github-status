@@ -9,15 +9,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const csv = readFileSync(join(here, "__fixtures__/downtime_windows.csv"), "utf8");
 const jsonl = readFileSync(join(here, "__fixtures__/incidents.jsonl"), "utf8");
 
-test("parseDowntimeCsv parses rows and omits impact=none", () => {
+test("parseDowntimeCsv omits maintenance and impact=none", () => {
   const rows = parseDowntimeCsv(csv);
-  assert.equal(rows.length, 3); // 4 in fixture, one is impact=none
+  assert.equal(rows.length, 2); // 4 in fixture, maintenance and none are omitted
+  assert.deepEqual(rows.map((r) => r.incidentId), ["100", "101"]);
   const r0 = rows[0];
-  assert.equal(r0.incidentId, "100");
   assert.equal(r0.startUtc.toISOString(), "2026-04-01T10:00:00.000Z");
   assert.equal(r0.endUtc.toISOString(), "2026-04-01T10:30:00.000Z");
   assert.equal(r0.durationMinutes, 30);
   assert.equal(r0.impact, "major");
+  assert.deepEqual(rows.map((r) => r.impact), ["major", "minor"]);
 });
 
 test("parseIncidentsJsonl builds an id -> components map", () => {
@@ -33,7 +34,6 @@ test("joinWindows attaches components and falls back to [] when missing", () => 
   const joined = joinWindows(windows, incidents);
   assert.deepEqual(joined[0].components, ["Actions", "Pull Requests"]);
   assert.deepEqual(joined[1].components, ["Codespaces"]);
-  assert.deepEqual(joined[2].components, ["Pages"]);
 });
 
 test("joinWindows: incident with no entry in map gets components: []", () => {
