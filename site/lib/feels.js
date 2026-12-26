@@ -97,8 +97,9 @@ export function feels({ windows, mask, tz, now, acceptedServices = null }) {
     // Clamp to whole minute boundaries.
     const startMin = Math.floor(startMs / MS_PER_MIN) * MS_PER_MIN;
     const endMin = Math.ceil(endMs / MS_PER_MIN) * MS_PER_MIN;
-    const sevRank = SEVERITY_RANK[w.impact] ?? SEVERITY_RANK["minor"];
-    const normalizedImpact = w.impact && SEVERITY_RANK[w.impact] !== undefined ? w.impact : "minor";
+    // Missing/empty/unknown impact falls back to "minor"; a real "none" keeps rank 0.
+    const normalizedImpact = SEVERITY_RANK[w.impact] !== undefined ? w.impact : "minor";
+    const sevRank = SEVERITY_RANK[normalizedImpact];
     // A window counts toward the platform metric only if at least one of its
     // components is in the user's accepted services. null = no filter.
     const platformQualifies =
