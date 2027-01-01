@@ -915,3 +915,4 @@ incident_id,downtime_start,downtime_end,duration_minutes,source,title,impact
 32289933,2026-12-18T20:30:00Z,2026-12-18T20:30:00Z,0,updates,Incident with GitHub services,none
 32328853,2026-12-22T16:30:00Z,2026-12-22T16:43:00Z,13,updates,Missing Code Scanning/Quality runs on some PRs,critical
 32396800,2026-12-30T12:13:00Z,2026-12-30T13:16:00Z,63,updates,Delays in Actions runner group updates,minor
+32400236,2026-12-30T20:05:00Z,2026-12-31T00:19:00Z,254,updates,Run start delays for Actions runners,minor
